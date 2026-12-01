@@ -3,195 +3,514 @@
   box-sizing: border-box;
 }
 
-html,
-body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  background: transparent !important;
+:root {
+  --gold: #ffb51f;
+  --gold2: #ffe28a;
+  --deep: #080706;
 }
 
-body {
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   CONTROL PANEL
+========================= */
+
+body.panel-page {
+  min-height: 100vh;
+  padding: 30px 18px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at top, #302313, #100d09 55%, #050505);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.panel {
+  width: 100%;
+  max-width: 1000px;
+  padding: 28px;
+  border: 1px solid #a87928;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #19140c, #080706);
+  box-shadow: 0 0 28px #ffb51f30, inset 0 0 20px #ffb51f0d;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.panel-head h1 {
+  margin: 0;
+  color: #ffd36a;
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.panel-head p {
+  margin: 5px 0 0;
+  color: #c69b4b;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.live-dot {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  border-radius: 50%;
+  background: #28e879;
+  box-shadow: 0 0 12px #28e879;
+  animation: livePulse 2s infinite;
+}
+
+.preview-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid #b88734;
+  border-radius: 12px;
+  background: #080706;
+  box-shadow: 0 0 18px #ffb51f20;
+}
+
+.preview-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+}
+
+.controls {
+  margin-top: 25px;
+  padding: 24px;
+  border: 1px solid #72521e;
+  border-radius: 12px;
+  background: #100d09;
+}
+
+.controls label {
+  display: block;
+  margin: 14px 0 8px;
+  color: #f6cf78;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.controls input {
+  display: block;
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #a87928;
+  border-radius: 8px;
+  outline: none;
+  background: #050505;
+  color: #fff;
+  font-size: 18px;
+}
+
+.controls input:focus {
+  border-color: #ffcf58;
+  box-shadow: 0 0 10px #ffb51f50;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.buttons button {
+  padding: 13px 22px;
+  border: 1px solid #ffcf58;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #ffda78, #d88a17);
+  color: #160e03;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.buttons button:hover {
+  filter: brightness(1.15);
+}
+
+.buttons button.secondary {
+  border-color: #80612c;
+  background: #21190e;
+  color: #f4d38d;
+}
+
+.status {
+  margin: 18px 0 8px;
+  color: #55e69a;
+  font-size: 14px;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: #b5a27d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================
+   STREAM OVERLAY
+========================= */
+
+body.overlay-page {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  background: transparent !important;
 }
 
 .goal-card {
   position: relative;
   width: 100%;
   height: 100%;
-  margin: 0;
-  padding: 12px;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  gap: 2.2%;
+  padding: 4.2% 3.2%;
   overflow: hidden;
-  background: transparent !important;
-  border: 1px solid rgba(230, 190, 105, 0.7);
-  border-radius: 18px;
+  border-radius: 5.2% / 13%;
+  border: 3px solid #f6b52b;
+  background:
+    radial-gradient(ellipse at 18% 48%, #30271a 0%, #15110c 28%, #090807 65%, #050505 100%);
   box-shadow:
-    0 0 12px rgba(218, 170, 75, 0.25),
-    inset 0 0 12px rgba(218, 170, 75, 0.08);
-  animation: cardGlow 4s ease-in-out infinite;
+    inset 0 0 22px #ffb52b30,
+    0 0 20px #ffb52b66,
+    0 0 55px #c77d1940;
 }
 
 .goal-card::before {
   content: "";
   position: absolute;
-  inset: -100%;
+  inset: 10px;
+  border: 2px solid #a86d1c;
+  border-radius: 4.8% / 13%;
+  box-shadow: inset 0 0 12px #ffbf4930;
   pointer-events: none;
-  background: linear-gradient(
-    110deg,
-    transparent 45%,
-    rgba(255, 224, 155, 0.12) 50%,
-    transparent 55%
-  );
-  animation: shimmer 7s linear infinite;
+}
+
+.goal-card::after {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid #553b18;
+  border-radius: 4.5% / 12%;
+  pointer-events: none;
 }
 
 .ring-area {
   position: relative;
-  animation: gentleFloat 5s ease-in-out infinite;
+  z-index: 2;
+  width: 34%;
+  height: 100%;
+  max-height: 100%;
+  aspect-ratio: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
 }
 
 .ring {
-  animation: ringRotate 12s linear infinite;
-  filter: drop-shadow(0 0 7px rgba(255, 193, 82, 0.45));
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: clamp(7px, 1.2vw, 18px);
+  background: conic-gradient(
+    from -90deg,
+    #ffdb62 0deg,
+    #ffb31e 4deg,
+    #ffe36b var(--progress),
+    #453c30 var(--progress),
+    #292621 360deg
+  );
+  filter: drop-shadow(0 0 9px #ffb51f99);
+  position: relative;
+}
+
+.ring::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 2px solid #e99a20;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #ffb51f77;
 }
 
 .ring-inner {
-  animation: innerGlow 3s ease-in-out infinite;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #26211a, #080808 68%);
+  border: 3px solid #50402b;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0 20px #000;
+}
+
+.ring-inner img {
+  width: 91%;
+  height: 91%;
+  object-fit: contain;
+  opacity: .97;
+  filter: drop-shadow(0 0 8px #efa82f88);
+  animation: none !important;
+  transform: none !important;
 }
 
 .percent {
-  animation: percentPulse 3s ease-in-out infinite;
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(25px, 5vw, 76px);
+  line-height: 1;
+  font-weight: 950;
+  color: #fff;
+  letter-spacing: -2px;
+  text-shadow: 0 3px 4px #000, 0 0 12px #000;
+  white-space: nowrap;
 }
 
 .goal-info {
-  animation: gentleFloat 5s ease-in-out infinite;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 0;
+  padding-top: 1%;
+  padding-right: 1%;
 }
 
 .eyebrow {
-  animation: textGlow 4s ease-in-out infinite;
+  font-size: clamp(30px, 6.5vw, 112px);
+  font-weight: 950;
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  color: #ffc43e;
+  background: linear-gradient(180deg, #fff2a6 0%, #ffc32e 38%, #d77d08 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 1px #6b3500) drop-shadow(0 0 9px #ffb32355);
+  white-space: nowrap;
+  margin: 0 0 3.5%;
 }
 
 .amount-box {
-  animation: amountGlow 3s ease-in-out infinite;
+  min-height: clamp(66px, 21vh, 190px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 1.6vw, 28px);
+  padding: 1.3% 2.5%;
+  border: 3px solid #e9a72d;
+  border-radius: 3.5% / 20%;
+  background: linear-gradient(180deg, #0d0c0b, #030303);
+  box-shadow:
+    inset 0 0 12px #ffb52b2b,
+    0 0 12px #ffb52b55,
+    0 4px 12px #000;
+  white-space: nowrap;
+  font-size: clamp(19px, 4.8vw, 82px);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 2px 3px #000;
+}
+
+.amount-box i {
+  font-style: normal;
+  color: #ffc13c;
+}
+
+.amount-box small {
+  font-size: .56em;
+  color: #ffc13c;
+  font-weight: 950;
 }
 
 .divider-ornament {
-  animation: ornamentGlow 3s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2.4% auto 0;
+  color: #ffbd36;
+  font-size: clamp(18px, 3vw, 42px);
+  text-shadow: 0 0 8px #ffb51f;
+}
+
+.divider-ornament::before,
+.divider-ornament::after {
+  content: "";
+  height: 2px;
+  width: 35%;
+  background: linear-gradient(90deg, transparent, #ffbd36, #ffe38a);
+}
+
+.divider-ornament::after {
+  background: linear-gradient(90deg, #ffe38a, #ffbd36, transparent);
+}
+
+.divider-ornament span {
+  padding: 0 12px;
 }
 
 .ornament {
-  animation: ornamentRotate 10s linear infinite;
+  position: absolute;
+  z-index: 1;
+  left: 52%;
+  top: -5%;
+  width: 27%;
+  height: 27%;
+  border: 3px solid #c8871b;
+  border-bottom: 0;
+  border-radius: 60% 60% 0 0;
+  opacity: .85;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffce52;
+  font-size: clamp(18px, 3vw, 48px);
+  pointer-events: none;
+}
+
+.ornament i {
+  position: absolute;
+  bottom: 0;
+  left: -30%;
+  width: 160%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ffc23b, transparent);
 }
 
 .bottom-silhouette {
-  animation: silhouetteGlow 5s ease-in-out infinite;
+  position: absolute;
+  z-index: 1;
+  bottom: 1%;
+  left: 2%;
+  width: 96%;
+  text-align: center;
+  color: #a66e22;
+  opacity: .34;
+  font-size: clamp(9px, 1.8vw, 26px);
+  letter-spacing: .14em;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-@keyframes cardGlow {
+/* Gentle glow only: no logo or ring rotation */
+
+.goal-card {
+  animation: panelGlow 4s ease-in-out infinite;
+}
+
+.eyebrow,
+.amount-box,
+.divider-ornament {
+  animation: softGlow 4s ease-in-out infinite;
+}
+
+@keyframes panelGlow {
   0%, 100% {
-    box-shadow:
-      0 0 10px rgba(218, 170, 75, 0.2),
-      inset 0 0 10px rgba(218, 170, 75, 0.06);
+    box-shadow: inset 0 0 22px #ffb52b30, 0 0 18px #ffb52b44;
   }
   50% {
-    box-shadow:
-      0 0 20px rgba(218, 170, 75, 0.42),
-      inset 0 0 16px rgba(218, 170, 75, 0.12);
+    box-shadow: inset 0 0 28px #ffb52b40, 0 0 28px #ffb52b77;
   }
 }
 
-@keyframes shimmer {
-  from {
-    transform: translateX(-35%) rotate(15deg);
+@keyframes softGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.13); }
+}
+
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
+@media (max-width: 600px) {
+  body.panel-page {
+    padding: 12px;
   }
-  to {
-    transform: translateX(35%) rotate(15deg);
+
+  .panel {
+    padding: 15px;
+  }
+
+  .panel-head h1 {
+    font-size: 23px;
+  }
+
+  .controls {
+    padding: 15px;
   }
 }
 
-@keyframes ringRotate {
-  from {
-    transform: rotate(0deg);
+@media (max-width: 520px) {
+  .goal-card {
+    gap: 1.5%;
+    padding: 4% 2.5%;
+    border-width: 2px;
   }
-  to {
-    transform: rotate(360deg);
-  }
-}
 
-@keyframes innerGlow {
-  0%, 100% {
-    filter: brightness(1);
+  .ring-area {
+    width: 34%;
   }
-  50% {
-    filter: brightness(1.18);
-  }
-}
 
-@keyframes percentPulse {
-  0%, 100% {
-    text-shadow: 0 0 5px rgba(255, 210, 120, 0.3);
+  .ring {
+    padding: 5px;
   }
-  50% {
-    text-shadow: 0 0 15px rgba(255, 210, 120, 0.9);
-  }
-}
 
-@keyframes gentleFloat {
-  0%, 100% {
-    transform: translateY(0);
+  .ring::before {
+    inset: -4px;
   }
-  50% {
-    transform: translateY(-3px);
-  }
-}
 
-@keyframes textGlow {
-  0%, 100% {
-    text-shadow: 0 0 4px rgba(255, 220, 150, 0.25);
+  .ring-inner {
+    border-width: 2px;
   }
-  50% {
-    text-shadow: 0 0 10px rgba(255, 220, 150, 0.75);
-  }
-}
 
-@keyframes amountGlow {
-  0%, 100% {
-    filter: drop-shadow(0 0 2px rgba(255, 190, 70, 0.2));
+  .percent {
+    font-size: clamp(20px, 5vw, 30px);
   }
-  50% {
-    filter: drop-shadow(0 0 9px rgba(255, 190, 70, 0.65));
-  }
-}
 
-@keyframes ornamentGlow {
-  0%, 100% {
-    opacity: 0.65;
+  .eyebrow {
+    font-size: clamp(22px, 6vw, 34px);
+    margin-bottom: 5%;
   }
-  50% {
-    opacity: 1;
-  }
-}
 
-@keyframes ornamentRotate {
-  from {
-    transform: rotate(0deg);
+  .amount-box {
+    min-height: 54px;
+    font-size: clamp(13px, 3.5vw, 19px);
+    gap: 5px;
+    border-width: 2px;
   }
-  to {
-    transform: rotate(360deg);
-  }
-}
 
-@keyframes silhouetteGlow {
-  0%, 100% {
-    opacity: 0.7;
-  }
-  50% {
-    opacity: 1;
+  .divider-ornament {
+    margin-top: 4%;
   }
 }
