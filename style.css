@@ -10,13 +10,6 @@
   --progress: 223deg;
 }
 
-/* Smooth circular progress animation */
-@property --progress {
-  syntax: "<angle>";
-  initial-value: 223deg;
-  inherits: false;
-}
-
 html,
 body {
   margin: 0;
@@ -33,7 +26,7 @@ body.overlay-page {
   justify-content: center;
 }
 
-/* Main overlay */
+/* MAIN GOAL CARD */
 .goal-card {
   position: relative;
   width: 100%;
@@ -68,6 +61,7 @@ body.overlay-page {
   border-radius: 4.8% / 13%;
   box-shadow: inset 0 0 12px #ffbf4930;
   pointer-events: none;
+  animation: border-shimmer 3.5s ease-in-out infinite;
 }
 
 .goal-card:after {
@@ -80,7 +74,7 @@ body.overlay-page {
   opacity: .9;
 }
 
-/* Circular progress area */
+/* CIRCULAR PROGRESS AREA */
 .ring-area {
   position: relative;
   z-index: 2;
@@ -120,6 +114,20 @@ body.overlay-page {
   box-shadow: 0 0 15px #ffb51f77;
 }
 
+/* ROTATING GOLDEN LIGHT */
+.ring:after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  border-top-color: #fff0a0;
+  border-right-color: #ffc13c;
+  filter: drop-shadow(0 0 8px #ffc13c);
+  pointer-events: none;
+  animation: ring-light-rotation 5s linear infinite;
+}
+
 .ring-inner {
   width: 100%;
   height: 100%;
@@ -139,6 +147,7 @@ body.overlay-page {
   object-fit: contain;
   opacity: .97;
   filter: drop-shadow(0 0 8px #efa82f88);
+  animation: continuous-kaaba-glow 3s ease-in-out infinite;
 }
 
 .percent {
@@ -155,7 +164,7 @@ body.overlay-page {
   white-space: nowrap;
 }
 
-/* Right side information */
+/* GOAL TEXT */
 .goal-info {
   position: relative;
   z-index: 2;
@@ -177,6 +186,7 @@ body.overlay-page {
     #ffc32e 38%,
     #d77d08 100%
   );
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -185,9 +195,10 @@ body.overlay-page {
     drop-shadow(0 0 9px #ffb32355);
   white-space: nowrap;
   margin: 0 0 3.5%;
+  animation: heading-shimmer 4s linear infinite;
 }
 
-/* Donation amount panel */
+/* DONATION AMOUNT */
 .amount-box {
   min-height: clamp(66px, 21vh, 190px);
   width: 100%;
@@ -222,7 +233,7 @@ body.overlay-page {
   font-weight: 950;
 }
 
-/* Decorative divider */
+/* DECORATIVE DIVIDER */
 .divider-ornament {
   display: flex;
   align-items: center;
@@ -259,7 +270,7 @@ body.overlay-page {
   padding: 0 12px;
 }
 
-/* Gold decorative ornament */
+/* TOP DECORATION */
 .ornament {
   position: absolute;
   z-index: 1;
@@ -293,7 +304,7 @@ body.overlay-page {
   );
 }
 
-/* Bottom decoration */
+/* BOTTOM DECORATION */
 .bottom-silhouette {
   position: absolute;
   z-index: 1;
@@ -309,83 +320,56 @@ body.overlay-page {
   pointer-events: none;
 }
 
-/* ==================================
-   PREMIUM GOLD ANIMATIONS
-   ================================== */
+/* =====================================
+   CONTINUOUS ANIMATION EFFECTS
+   ===================================== */
 
-/* Gentle golden breathing around ring */
-.ring {
-  animation: gold-breathe 4s ease-in-out infinite;
-  transition: --progress 1.8s ease-in-out;
+/* 1. Rotating golden ring */
+@keyframes ring-light-rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-@keyframes gold-breathe {
+/* 2. Kaaba glow pulse */
+@keyframes continuous-kaaba-glow {
   0%, 100% {
-    filter: drop-shadow(0 0 8px #ffb51f77);
+    filter: drop-shadow(0 0 5px #d99a2b66);
   }
-
   50% {
-    filter: drop-shadow(0 0 19px #ffc64ecc);
+    filter: drop-shadow(0 0 19px #ffca55);
   }
 }
 
-/* Subtle Kaaba image glow */
-.ring-inner img {
-  animation: kaaba-glow 4s ease-in-out infinite;
-}
-
-@keyframes kaaba-glow {
+/* 3. Moving border glow */
+@keyframes border-shimmer {
   0%, 100% {
-    filter: drop-shadow(0 0 7px #efa82f66);
+    box-shadow: inset 0 0 8px #ffb52b22;
+    opacity: .65;
   }
-
-  50% {
-    filter: drop-shadow(0 0 16px #ffc64ecc);
-  }
-}
-
-/* Slow golden border glow */
-.goal-card {
-  animation: border-glow 5s ease-in-out infinite;
-}
-
-@keyframes border-glow {
-  0%, 100% {
-    box-shadow:
-      inset 0 0 22px #ffb52b30,
-      0 0 20px #ffb52b66,
-      0 0 55px #c77d1940;
-  }
-
   50% {
     box-shadow:
-      inset 0 0 25px #ffb52b44,
-      0 0 28px #ffb52b99,
-      0 0 65px #c77d1955;
+      inset 0 0 22px #ffb52b66,
+      0 0 15px #ffb52b77;
+    opacity: 1;
   }
 }
 
-/* Gentle heading shimmer */
-.eyebrow {
-  animation: heading-glow 5s ease-in-out infinite;
-}
-
-@keyframes heading-glow {
-  0%, 100% {
-    filter:
-      drop-shadow(0 3px 1px #6b3500)
-      drop-shadow(0 0 7px #ffb32333);
+/* 4. Heading light shimmer */
+@keyframes heading-shimmer {
+  0% {
+    background-position: 100% center;
   }
-
-  50% {
-    filter:
-      drop-shadow(0 3px 1px #6b3500)
-      drop-shadow(0 0 15px #ffcf5577);
+  100% {
+    background-position: -100% center;
   }
 }
 
-/* Mobile layout */
-@media(max-width:520px) {
+/* MOBILE RESPONSIVE */
+@media (max-width: 520px) {
   .goal-card {
     gap: 1.5%;
     padding: 4% 2.5%;
@@ -429,11 +413,11 @@ body.overlay-page {
   }
 }
 
-/* Respect reduced-motion preferences */
-@media(prefers-reduced-motion: reduce) {
-  .ring,
+/* RESPECT REDUCED MOTION SETTINGS */
+@media (prefers-reduced-motion: reduce) {
+  .ring:after,
   .ring-inner img,
-  .goal-card,
+  .goal-card:before,
   .eyebrow {
     animation: none;
   }
