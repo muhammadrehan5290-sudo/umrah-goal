@@ -10,8 +10,7 @@
   --progress: 223deg;
 }
 
-html,
-body {
+html, body {
   margin: 0;
   width: 100%;
   height: 100%;
@@ -26,7 +25,6 @@ body.overlay-page {
   justify-content: center;
 }
 
-/* MAIN GOAL CARD */
 .goal-card {
   position: relative;
   width: 100%;
@@ -39,14 +37,16 @@ body.overlay-page {
   overflow: hidden;
   border-radius: 5.2% / 13%;
   border: 3px solid #f6b52b;
+
   background:
-    radial-gradient(
-      ellipse at 18% 48%,
-      #30271a 0%,
-      #15110c 28%,
-      #090807 65%,
-      #050505 100%
-    );
+    radial-gradient(circle at 15% 25%, #ffca4930 1px, transparent 3px),
+    radial-gradient(circle at 75% 70%, #ffca4930 1px, transparent 3px),
+    radial-gradient(circle at 45% 85%, #ffca4930 1px, transparent 3px),
+    radial-gradient(ellipse at 18% 48%, #30271a 0%, #15110c 28%, #090807 65%, #050505 100%);
+
+  background-size: 170px 170px, 230px 230px, 190px 190px, 100% 100%;
+  animation: ambient-particles 18s linear infinite, card-glow 5s ease-in-out infinite;
+
   box-shadow:
     inset 0 0 22px #ffb52b30,
     0 0 20px #ffb52b66,
@@ -61,7 +61,7 @@ body.overlay-page {
   border-radius: 4.8% / 13%;
   box-shadow: inset 0 0 12px #ffbf4930;
   pointer-events: none;
-  animation: border-shimmer 3.5s ease-in-out infinite;
+  animation: border-shimmer 4s ease-in-out infinite;
 }
 
 .goal-card:after {
@@ -74,7 +74,6 @@ body.overlay-page {
   opacity: .9;
 }
 
-/* CIRCULAR PROGRESS AREA */
 .ring-area {
   position: relative;
   z-index: 2;
@@ -112,20 +111,39 @@ body.overlay-page {
   border: 2px solid #e99a20;
   border-radius: 50%;
   box-shadow: 0 0 15px #ffb51f77;
+  animation: ring-pulse 3s ease-in-out infinite;
 }
 
-/* ROTATING GOLDEN LIGHT */
+/* Rotating golden light */
 .ring:after {
   content: "";
   position: absolute;
   inset: -5px;
   border-radius: 50%;
-  border: 4px solid transparent;
-  border-top-color: #fff0a0;
-  border-right-color: #ffc13c;
-  filter: drop-shadow(0 0 8px #ffc13c);
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 270deg,
+    #ffb51f 300deg,
+    #fff4bd 320deg,
+    #ffb51f 335deg,
+    transparent 360deg
+  );
+
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 4px),
+    #fff calc(100% - 3px)
+  );
+
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 4px),
+    #fff calc(100% - 3px)
+  );
+
   pointer-events: none;
-  animation: ring-light-rotation 5s linear infinite;
+  animation: ring-rotation 7s linear infinite;
 }
 
 .ring-inner {
@@ -147,7 +165,7 @@ body.overlay-page {
   object-fit: contain;
   opacity: .97;
   filter: drop-shadow(0 0 8px #efa82f88);
-  animation: continuous-kaaba-glow 3s ease-in-out infinite;
+  animation: kaaba-breathe 4s ease-in-out infinite;
 }
 
 .percent {
@@ -164,7 +182,6 @@ body.overlay-page {
   white-space: nowrap;
 }
 
-/* GOAL TEXT */
 .goal-info {
   position: relative;
   z-index: 2;
@@ -179,26 +196,30 @@ body.overlay-page {
   font-weight: 950;
   line-height: 1.04;
   letter-spacing: -.035em;
-  color: #ffc43e;
+
   background: linear-gradient(
-    180deg,
-    #fff2a6 0%,
-    #ffc32e 38%,
-    #d77d08 100%
+    110deg,
+    #d77d08 10%,
+    #ffc32e 30%,
+    #fff5bd 45%,
+    #ffc32e 55%,
+    #d77d08 75%
   );
-  background-size: 200% auto;
+
+  background-size: 250% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+
   filter:
     drop-shadow(0 3px 1px #6b3500)
     drop-shadow(0 0 9px #ffb32355);
+
   white-space: nowrap;
   margin: 0 0 3.5%;
-  animation: heading-shimmer 4s linear infinite;
+  animation: heading-light 6s ease-in-out infinite;
 }
 
-/* DONATION AMOUNT */
 .amount-box {
   min-height: clamp(66px, 21vh, 190px);
   width: 100%;
@@ -219,6 +240,7 @@ body.overlay-page {
   font-weight: 900;
   color: #fff;
   text-shadow: 0 2px 3px #000;
+  animation: amount-glow 4s ease-in-out infinite;
 }
 
 .amount-box i {
@@ -233,7 +255,6 @@ body.overlay-page {
   font-weight: 950;
 }
 
-/* DECORATIVE DIVIDER */
 .divider-ornament {
   display: flex;
   align-items: center;
@@ -242,6 +263,7 @@ body.overlay-page {
   color: #ffbd36;
   font-size: clamp(18px, 3vw, 42px);
   text-shadow: 0 0 8px #ffb51f;
+  animation: ornament-glow 3s ease-in-out infinite;
 }
 
 .divider-ornament:before,
@@ -249,28 +271,17 @@ body.overlay-page {
   content: "";
   height: 2px;
   width: 35%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #ffbd36,
-    #ffe38a
-  );
+  background: linear-gradient(90deg, transparent, #ffbd36, #ffe38a);
 }
 
 .divider-ornament:after {
-  background: linear-gradient(
-    90deg,
-    #ffe38a,
-    #ffbd36,
-    transparent
-  );
+  background: linear-gradient(90deg, #ffe38a, #ffbd36, transparent);
 }
 
 .divider-ornament span {
   padding: 0 12px;
 }
 
-/* TOP DECORATION */
 .ornament {
   position: absolute;
   z-index: 1;
@@ -288,6 +299,7 @@ body.overlay-page {
   color: #ffce52;
   font-size: clamp(18px, 3vw, 48px);
   pointer-events: none;
+  animation: ornament-glow 4s ease-in-out infinite;
 }
 
 .ornament i {
@@ -296,15 +308,9 @@ body.overlay-page {
   left: -30%;
   width: 160%;
   height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #ffc23b,
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, #ffc23b, transparent);
 }
 
-/* BOTTOM DECORATION */
 .bottom-silhouette {
   position: absolute;
   z-index: 1;
@@ -320,105 +326,109 @@ body.overlay-page {
   pointer-events: none;
 }
 
-/* =====================================
-   CONTINUOUS ANIMATION EFFECTS
-   ===================================== */
+/* ANIMATION KEYFRAMES */
 
-/* 1. Rotating golden ring */
-@keyframes ring-light-rotation {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes ring-rotation {
+  to { transform: rotate(360deg); }
 }
 
-/* 2. Kaaba glow pulse */
-@keyframes continuous-kaaba-glow {
+@keyframes ring-pulse {
+  0%, 100% { box-shadow: 0 0 8px #ffb51f44; }
+  50% { box-shadow: 0 0 23px #ffcf55cc; }
+}
+
+@keyframes kaaba-breathe {
   0%, 100% {
     filter: drop-shadow(0 0 5px #d99a2b66);
+    transform: scale(1);
   }
   50% {
     filter: drop-shadow(0 0 19px #ffca55);
+    transform: scale(1.035);
   }
 }
 
-/* 3. Moving border glow */
 @keyframes border-shimmer {
   0%, 100% {
     box-shadow: inset 0 0 8px #ffb52b22;
     opacity: .65;
   }
   50% {
-    box-shadow:
-      inset 0 0 22px #ffb52b66,
-      0 0 15px #ffb52b77;
+    box-shadow: inset 0 0 22px #ffb52b66, 0 0 15px #ffb52b77;
     opacity: 1;
   }
 }
 
-/* 4. Heading light shimmer */
-@keyframes heading-shimmer {
-  0% {
-    background-position: 100% center;
+@keyframes card-glow {
+  0%, 100% {
+    box-shadow: inset 0 0 22px #ffb52b20, 0 0 16px #ffb52b44;
   }
-  100% {
-    background-position: -100% center;
+  50% {
+    box-shadow: inset 0 0 30px #ffb52b45, 0 0 30px #ffb52b88;
   }
 }
 
-/* MOBILE RESPONSIVE */
-@media (max-width: 520px) {
+@keyframes ambient-particles {
+  0% {
+    background-position: 0 0, 0 0, 0 0, center;
+  }
+  100% {
+    background-position: 170px -170px, -230px 230px, 190px -190px, center;
+  }
+}
+
+@keyframes heading-light {
+  0%, 100% { background-position: 100% center; }
+  50% { background-position: 0% center; }
+}
+
+@keyframes amount-glow {
+  0%, 100% { box-shadow: inset 0 0 12px #ffb52b22, 0 0 10px #ffb52b44; }
+  50% { box-shadow: inset 0 0 20px #ffb52b44, 0 0 20px #ffb52b77; }
+}
+
+@keyframes ornament-glow {
+  0%, 100% { opacity: .65; filter: drop-shadow(0 0 3px #ffb51f); }
+  50% { opacity: 1; filter: drop-shadow(0 0 12px #ffcf55); }
+}
+
+/* MOBILE */
+@media(max-width:520px) {
   .goal-card {
     gap: 1.5%;
     padding: 4% 2.5%;
     border-width: 2px;
   }
 
-  .ring-area {
-    width: 34%;
-  }
-
-  .ring {
-    padding: 5px;
-  }
-
-  .ring:before {
-    inset: -4px;
-  }
-
-  .ring-inner {
-    border-width: 2px;
-  }
-
-  .percent {
-    font-size: clamp(20px, 5vw, 30px);
-  }
-
+  .ring-area { width: 34%; }
+  .ring { padding: 5px; }
+  .ring:before { inset: -4px; }
+  .ring-inner { border-width: 2px; }
+  .percent { font-size: clamp(20px, 5vw, 30px); }
   .eyebrow {
     font-size: clamp(22px, 6vw, 34px);
     margin-bottom: 5%;
   }
-
   .amount-box {
     min-height: 54px;
     font-size: clamp(13px, 3.5vw, 19px);
     gap: 5px;
     border-width: 2px;
   }
-
-  .divider-ornament {
-    margin-top: 4%;
-  }
+  .divider-ornament { margin-top: 4%; }
 }
 
-/* RESPECT REDUCED MOTION SETTINGS */
-@media (prefers-reduced-motion: reduce) {
+/* ACCESSIBILITY */
+@media(prefers-reduced-motion: reduce) {
+  .goal-card,
+  .goal-card:before,
+  .ring:before,
   .ring:after,
   .ring-inner img,
-  .goal-card:before,
-  .eyebrow {
-    animation: none;
+  .eyebrow,
+  .amount-box,
+  .divider-ornament,
+  .ornament {
+    animation: none !important;
   }
 }
