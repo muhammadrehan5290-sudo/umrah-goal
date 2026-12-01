@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umrah Goal — Control Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="panel-page">
+<main class="panel">
+  <div class="panel-head"><span class="live-dot"></span><div><h1>UMRAH GOAL</h1><p>LIVE CONTROL PANEL</p></div></div>
+  <section class="preview-wrap">
+    <iframe title="Live overlay preview" src="overlay.html"></iframe>
+  </section>
+  <section class="controls">
+    <label for="amount">Current amount (PKR)</label>
+    <input id="amount" type="number" min="0" step="1" value="248700">
+    <label for="goal">Goal amount (PKR)</label>
+    <input id="goal" type="number" min="1" step="1" value="400000">
+    <div class="buttons">
+      <button id="save">UPDATE LIVE OVERLAY</button>
+      <button id="reset" class="secondary">RESET TO ZERO</button>
+    </div>
+    <p id="status" class="status">Connecting to live database…</p>
+    <p class="hint">Changes are sent to the OBS browser source automatically. Keep this panel open while editing.</p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script type="module" src="panel.js"></script>
+</body></html>
