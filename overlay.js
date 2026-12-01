@@ -12,7 +12,7 @@ function render(amount,goal){
   goalEl.textContent=Math.round(goal).toLocaleString("en-US");
   percentEl.textContent=Math.round(pct)+"%";
   ring.style.setProperty("--progress",(pct*3.6)+"deg");
-  bar.style.width=pct+"%";
+  if(bar) bar.style.width=pct+"%"; 
 }
 render(248700,400000);
 if(!valid){document.body.title="Add Firebase config in config.js";}
