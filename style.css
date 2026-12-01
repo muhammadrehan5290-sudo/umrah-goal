@@ -209,12 +209,12 @@ body.overlay-page {
 
   /* Keep the black-and-gold panel.
      Only the area outside it is transparent. */
-  background: radial-gradient(
-    ellipse at 20% 50%,
-    #30271a,
-    #100d09 65%,
-    #050505
-  );
+ background: radial-gradient(
+  ellipse at 20% 50%,
+  rgba(48, 39, 26, 0.5),
+  rgba(16, 13, 9, 0.5) 65%,
+  rgba(5, 5, 5, 0.5)
+);
 
   box-shadow:
     inset 0 0 22px #ffb52b30,
