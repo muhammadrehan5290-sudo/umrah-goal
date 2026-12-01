@@ -26,3 +26,72 @@ body.overlay-page{background:transparent;overflow:hidden;display:flex;align-item
 .ornament i{position:absolute;bottom:0;left:-30%;width:160%;height:2px;background:linear-gradient(90deg,transparent,#ffc23b,transparent)}
 .bottom-silhouette{position:absolute;z-index:1;bottom:1%;left:2%;width:96%;text-align:center;color:#a66e22;opacity:.34;font-size:clamp(9px,1.8vw,26px);letter-spacing:.14em;white-space:nowrap;pointer-events:none}
 @media(max-width:520px){.goal-card{gap:1.5%;padding:4% 2.5%;border-width:2px}.ring-area{width:34%}.ring{padding:5px}.ring:before{inset:-4px}.ring-inner{border-width:2px}.percent{font-size:clamp(20px,5vw,30px)}.eyebrow{font-size:clamp(22px,6vw,34px);margin-bottom:5%}.amount-box{min-height:54px;font-size:clamp(13px,3.5vw,19px);gap:5px;border-width:2px}.divider-ornament{margin-top:4%}}
+
+/* Smooth Umrah Goal animations */
+@property --progress {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.ring {
+  transition: filter 1s ease;
+  animation: gold-breathe 4s ease-in-out infinite;
+}
+
+.ring-inner img {
+  animation: kaaba-glow 4s ease-in-out infinite;
+}
+
+.goal-card {
+  animation: border-glow 5s ease-in-out infinite;
+}
+
+.goal-updated {
+  animation: goal-highlight 1.8s ease-out;
+}
+
+@keyframes gold-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px #ffb51f77);
+  }
+  50% {
+    filter: drop-shadow(0 0 17px #ffca48cc);
+  }
+}
+
+@keyframes kaaba-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 7px #efa82f66);
+  }
+  50% {
+    filter: drop-shadow(0 0 14px #ffc64eaa);
+  }
+}
+
+@keyframes border-glow {
+  0%, 100% {
+    box-shadow: inset 0 0 22px #ffb52b30, 0 0 20px #ffb52b66, 0 0 55px #c77d1940;
+  }
+  50% {
+    box-shadow: inset 0 0 25px #ffb52b44, 0 0 27px #ffb52b88, 0 0 65px #c77d1955;
+  }
+}
+
+@keyframes goal-highlight {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  35% {
+    filter: drop-shadow(0 0 20px #ffd45c);
+  }
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring, .ring-inner img, .goal-card {
+    animation: none;
+  }
+}
