@@ -1,6 +1,6 @@
 
 /* =========================================
-   UMRAH GOAL — ANIMATED STYLESHEET
+   UMRAH GOAL — COMPLETE STYLESHEET
    Control Panel + Stream Overlay
 ========================================= */
 
@@ -15,7 +15,8 @@
   --black: #080706;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   min-height: 100%;
   margin: 0;
@@ -23,7 +24,9 @@ html, body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* CONTROL PANEL */
+/* =========================================
+   CONTROL PANEL
+========================================= */
 
 body.panel-page {
   min-height: 100vh;
@@ -34,7 +37,11 @@ body.panel-page {
   align-items: flex-start;
   overflow: auto;
   color: #fff;
-  background: radial-gradient(circle at top, #302313, #090806 70%);
+  background: radial-gradient(
+    circle at top,
+    #302313,
+    #090806 70%
+  );
 }
 
 .panel {
@@ -43,7 +50,11 @@ body.panel-page {
   padding: 28px;
   border: 1px solid #bd8a32;
   border-radius: 18px;
-  background: linear-gradient(145deg, #21190f, #090807);
+  background: linear-gradient(
+    145deg,
+    #21190f,
+    #090807
+  );
   box-shadow: 0 0 30px #bd8a3233;
 }
 
@@ -137,7 +148,10 @@ body.panel-page {
   padding: 14px 22px;
   border: 1px solid #ffcf68;
   border-radius: 8px;
-  background: linear-gradient(#ffda79, #d88b19);
+  background: linear-gradient(
+    #ffda79,
+    #d88b19
+  );
   color: #160e03;
   font-weight: 900;
   cursor: pointer;
@@ -165,7 +179,9 @@ body.panel-page {
   line-height: 1.5;
 }
 
-/* STREAM OVERLAY */
+/* =========================================
+   STREAM OVERLAY — TRANSPARENT OUTSIDE
+========================================= */
 
 body.overlay-page {
   width: 100%;
@@ -190,19 +206,20 @@ body.overlay-page {
   overflow: hidden;
   border: 3px solid #e9ac32;
   border-radius: 22px;
-  background: radial-gradient(
-    ellipse at 20% 50%,
-    rgba(48,39,26,.5),
-    rgba(16,13,9,.5) 65%,
-    rgba(5,5,5,.5)
-  );
+
+  /* Keep the black-and-gold panel.
+     Only the area outside it is transparent. */
+ background: radial-gradient(
+  ellipse at 20% 50%,
+  rgba(48, 39, 26, 0.5),
+  rgba(16, 13, 9, 0.5) 65%,
+  rgba(5, 5, 5, 0.5)
+);
+
   box-shadow:
     inset 0 0 22px #ffb52b30,
     0 0 18px #ffb52b66;
-  animation: cardGlow 4s ease-in-out infinite;
 }
-
-/* Inner gold border */
 
 .goal-card::before {
   content: "";
@@ -214,58 +231,9 @@ body.overlay-page {
   pointer-events: none;
 }
 
-/* Moving light sweep */
-
-.goal-card::after {
-  content: "";
-  position: absolute;
-  top: -100%;
-  left: -60%;
-  z-index: 2;
-  width: 40%;
-  height: 300%;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,224,155,.18),
-    transparent
-  );
-  transform: rotate(20deg);
-  animation: shimmer 8s ease-in-out infinite;
-}
-
-/* GOLD PARTICLES — created by overlay.js */
-
-.gold-particle {
-  position: absolute;
-  z-index: 1;
-  bottom: -12px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #ffe49a;
-  box-shadow:
-    0 0 6px #ffbd3c,
-    0 0 12px #ffbd3c;
-  pointer-events: none;
-  opacity: 0;
-  animation: particleFloat 7s linear infinite;
-}
-
-.gold-particle:nth-child(3n) {
-  width: 3px;
-  height: 3px;
-  animation-duration: 9s;
-}
-
-.gold-particle:nth-child(3n + 1) {
-  width: 5px;
-  height: 5px;
-  animation-duration: 11s;
-}
-
-/* PROGRESS RING */
+/* =========================================
+   PROGRESS RING
+========================================= */
 
 .ring-area {
   position: relative;
@@ -281,14 +249,16 @@ body.overlay-page {
   height: 100%;
   padding: 12px;
   border-radius: 50%;
+
   background: conic-gradient(
     #ffe18a 0deg,
     #ffb51f var(--progress, 0deg),
     #51442f var(--progress, 0deg),
     #29231b 360deg
   );
+
   filter: drop-shadow(0 0 9px #ffb51f88);
-  animation: ringGlow 3s ease-in-out infinite;
+  animation: ringGlow 3s ease-in-out infinite !important;
 }
 
 .ring-inner {
@@ -300,11 +270,14 @@ body.overlay-page {
   overflow: hidden;
   border: 3px solid #57452b;
   border-radius: 50%;
-  background: radial-gradient(circle, #282116, #080706);
+  background: radial-gradient(
+    circle,
+    #282116,
+    #080706
+  );
 }
 
-/* Kaaba emblem remains stationary */
-
+/* Kaaba logo is always stationary */
 .ring-inner img {
   display: block;
   width: 90%;
@@ -326,10 +299,14 @@ body.overlay-page {
   line-height: 1;
   color: white;
   white-space: nowrap;
-  text-shadow: 0 2px 5px black, 0 0 12px black;
+  text-shadow:
+    0 2px 5px black,
+    0 0 12px black;
 }
 
-/* GOAL TEXT */
+/* =========================================
+   GOAL TEXT AND AMOUNT
+========================================= */
 
 .goal-info {
   position: relative;
@@ -345,12 +322,18 @@ body.overlay-page {
   font-weight: 950;
   line-height: 1.05;
   white-space: nowrap;
-  background: linear-gradient(#fff0a2, #ffc02c, #d77c08);
+
+  background: linear-gradient(
+    #fff0a2,
+    #ffc02c,
+    #d77c08
+  );
+
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+
   filter: drop-shadow(0 2px 3px #000);
-  animation: textGlow 4s ease-in-out infinite;
 }
 
 .amount-box {
@@ -368,7 +351,6 @@ body.overlay-page {
   font-size: clamp(18px, 4.4vw, 68px);
   font-weight: 900;
   white-space: nowrap;
-  animation: amountGlow 3s ease-in-out infinite;
 }
 
 .amount-box i,
@@ -388,7 +370,6 @@ body.overlay-page {
   margin-top: 3%;
   color: #ffc442;
   font-size: 30px;
-  animation: dividerGlow 3s ease-in-out infinite;
 }
 
 .divider-ornament::before,
@@ -396,18 +377,28 @@ body.overlay-page {
   content: "";
   width: 35%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #ffc442);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffc442
+  );
 }
 
 .divider-ornament::after {
-  background: linear-gradient(90deg, #ffc442, transparent);
+  background: linear-gradient(
+    90deg,
+    #ffc442,
+    transparent
+  );
 }
 
 .divider-ornament span {
   padding: 0 12px;
 }
 
-/* DECORATIVE ELEMENTS */
+/* =========================================
+   DECORATIVE ELEMENTS
+========================================= */
 
 .ornament {
   position: absolute;
@@ -429,10 +420,67 @@ body.overlay-page {
   opacity: .4;
   font-size: 13px;
   pointer-events: none;
+}
+
+/* =========================================
+   CONTINUOUS SMOOTH ANIMATIONS
+========================================= */
+
+/* Golden border breathing glow */
+.goal-card {
+  animation: cardGlow 4s ease-in-out infinite;
+}
+
+/* Moving light across the panel */
+.goal-card::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -60%;
+  z-index: 2;
+  width: 40%;
+  height: 300%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 224, 155, .16),
+    transparent
+  );
+
+  transform: rotate(20deg);
+  animation: shimmer 8s ease-in-out infinite;
+}
+
+/* Ring glows but never rotates */
+.ring {
+  animation: ringGlow 3s ease-in-out infinite !important;
+}
+
+/* Text glow */
+.eyebrow {
+  animation: textGlow 4s ease-in-out infinite;
+}
+
+/* Amount glow */
+.amount-box {
+  animation: amountGlow 3s ease-in-out infinite;
+}
+
+/* Divider glow */
+.divider-ornament {
+  animation: dividerGlow 3s ease-in-out infinite;
+}
+
+/* Decorative silhouette gently brightens */
+.bottom-silhouette {
   animation: silhouetteGlow 5s ease-in-out infinite;
 }
 
-/* ANIMATION KEYFRAMES */
+/* =========================================
+   ANIMATION KEYFRAMES
+========================================= */
 
 @keyframes cardGlow {
   0%, 100% {
@@ -440,6 +488,7 @@ body.overlay-page {
       inset 0 0 20px rgba(255,181,43,.2),
       0 0 12px rgba(255,181,43,.4);
   }
+
   50% {
     box-shadow:
       inset 0 0 30px rgba(255,181,43,.4),
@@ -452,9 +501,11 @@ body.overlay-page {
     left: -60%;
     opacity: 0;
   }
+
   75% {
     opacity: 1;
   }
+
   100% {
     left: 130%;
     opacity: 0;
@@ -463,10 +514,15 @@ body.overlay-page {
 
 @keyframes ringGlow {
   0%, 100% {
-    filter: drop-shadow(0 0 6px rgba(255,181,31,.5));
+    filter: drop-shadow(
+      0 0 6px rgba(255,181,31,.5)
+    );
   }
+
   50% {
-    filter: drop-shadow(0 0 17px rgba(255,210,90,1));
+    filter: drop-shadow(
+      0 0 17px rgba(255,210,90,1)
+    );
   }
 }
 
@@ -474,6 +530,7 @@ body.overlay-page {
   0%, 100% {
     filter: drop-shadow(0 2px 3px #000);
   }
+
   50% {
     filter:
       drop-shadow(0 2px 3px #000)
@@ -485,6 +542,7 @@ body.overlay-page {
   0%, 100% {
     box-shadow: 0 0 10px rgba(255,181,31,.3);
   }
+
   50% {
     box-shadow: 0 0 22px rgba(255,181,31,.75);
   }
@@ -495,6 +553,7 @@ body.overlay-page {
     opacity: .65;
     text-shadow: 0 0 4px #ffb51f;
   }
+
   50% {
     opacity: 1;
     text-shadow: 0 0 14px #ffb51f;
@@ -502,8 +561,13 @@ body.overlay-page {
 }
 
 @keyframes silhouetteGlow {
-  0%, 100% { opacity: .3; }
-  50% { opacity: .65; }
+  0%, 100% {
+    opacity: .3;
+  }
+
+  50% {
+    opacity: .65;
+  }
 }
 
 @keyframes livePulse {
@@ -511,32 +575,16 @@ body.overlay-page {
     opacity: 1;
     box-shadow: 0 0 12px #35e58a;
   }
+
   50% {
     opacity: .4;
     box-shadow: 0 0 4px #35e58a;
   }
 }
 
-/* Floating particles */
-
-@keyframes particleFloat {
-  0% {
-    transform: translate3d(0, 0, 0) scale(.5);
-    opacity: 0;
-  }
-  12% {
-    opacity: .8;
-  }
-  75% {
-    opacity: .65;
-  }
-  100% {
-    transform: translate3d(35px, -500px, 0) scale(1.2);
-    opacity: 0;
-  }
-}
-
-/* RESPONSIVE */
+/* =========================================
+   RESPONSIVE SIZING
+========================================= */
 
 @media (max-width: 600px) {
   body.panel-page {
@@ -549,20 +597,5 @@ body.overlay-page {
 
   .controls {
     padding: 14px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .goal-card,
-  .goal-card::after,
-  .ring,
-  .eyebrow,
-  .amount-box,
-  .divider-ornament,
-  .bottom-silhouette,
-  .gold-particle,
-  .live-dot {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
   }
 }
