@@ -1,21 +1,10 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-  getAuth,
-  signInAnonymously
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-  getDatabase,
-  ref,
-  onValue
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
-/* FIREBASE CONFIG */
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const cfg = window.UMRAH_FIREBASE_CONFIG || {};
 const valid = cfg.apiKey && cfg.databaseURL;
-
-/* OVERLAY ELEMENTS */
 
 const amountEl = document.getElementById("amount");
 const goalEl = document.getElementById("goal");
@@ -27,15 +16,12 @@ let currentAmount = 248700;
 let currentGoal = 400000;
 let animationFrame = null;
 
-/* SMOOTH NUMBER ANIMATION */
-
 function animateValue(from, to, duration, update) {
   const start = performance.now();
 
   function step(now) {
     const progress = Math.min((now - start) / duration, 1);
     const eased = 1 - Math.pow(1 - progress, 3);
-
     update(from + (to - from) * eased);
 
     if (progress < 1) {
@@ -43,110 +29,56 @@ function animateValue(from, to, duration, update) {
     }
   }
 
-  if (animationFrame) {
-    cancelAnimationFrame(animationFrame);
-  }
-
+  if (animationFrame) cancelAnimationFrame(animationFrame);
   animationFrame = requestAnimationFrame(step);
 }
-
-/* FLOATING GOLD PARTICLES */
-
-function createParticles() {
-  const card = document.querySelector(".goal-card");
-
-  if (!card || card.dataset.particlesCreated === "true") {
-    return;
-  }
-
-  card.dataset.particlesCreated = "true";
-
-  const particleCount = 22;
-
-  for (let i = 0; i < particleCount; i++) {
-    const particle = document.createElement("span");
-
-    particle.className = "gold-particle";
-    particle.style.left = (Math.random() * 96 + 2) + "%";
-    particle.style.animationDelay = (Math.random() * 9) + "s";
-    particle.style.animationDuration = (7 + Math.random() * 6) + "s";
-
-    card.appendChild(particle);
-  }
-}
-
-/* RENDER LIVE GOAL */
 
 function render(amount, goal, animate = true) {
   amount = Math.max(0, Number(amount) || 0);
   goal = Math.max(1, Number(goal) || 400000);
 
   const oldAmount = currentAmount;
-
+  const oldGoal = currentGoal;
   currentAmount = amount;
   currentGoal = goal;
 
+  const oldPct = Math.min(100, oldAmount / oldGoal * 100);
+  const newPct = Math.min(100, amount / goal * 100);
+
   function paint(value) {
-    const pct = Math.min(
-      100,
-      Math.max(0, value / goal * 100)
-    );
+    const pct = Math.min(100, Math.max(0, value / goal * 100));
 
     if (amountEl) {
-      amountEl.textContent =
-        Math.round(value).toLocaleString("en-US");
+      amountEl.textContent = Math.round(value).toLocaleString("en-US");
     }
-
     if (goalEl) {
-      goalEl.textContent =
-        Math.round(goal).toLocaleString("en-US");
+      goalEl.textContent = Math.round(goal).toLocaleString("en-US");
     }
-
     if (percentEl) {
       percentEl.textContent = Math.round(pct) + "%";
     }
-
     if (ring) {
-      ring.style.setProperty(
-        "--progress",
-        (pct * 3.6) + "deg"
-      );
+      ring.style.setProperty("--progress", (pct * 3.6) + "deg");
     }
-
     if (bar) {
       bar.style.width = pct + "%";
     }
   }
 
   if (animate) {
-    animateValue(oldAmount, amount, 1800, paint);
+    animateValue(oldAmount, amount, 1600, paint);
   } else {
     paint(amount);
   }
-
-  /* Gentle update flash */
 
   if (ring) {
     ring.classList.remove("goal-updated");
     void ring.offsetWidth;
     ring.classList.add("goal-updated");
   }
-
-  const amountBox = document.querySelector(".amount-box");
-
-  if (amountBox) {
-    amountBox.classList.remove("amount-updated");
-    void amountBox.offsetWidth;
-    amountBox.classList.add("amount-updated");
-  }
 }
 
-/* INITIAL DISPLAY */
-
 render(248700, 400000, false);
-createParticles();
-
-/* FIREBASE LIVE CONNECTION */
 
 if (!valid) {
   console.error("Firebase configuration is missing.");
@@ -157,23 +89,17 @@ if (!valid) {
     const db = getDatabase(app);
 
     await signInAnonymously(auth);
-
     console.log("Umrah Goal: Firebase connected.");
 
-    onValue(
-      ref(db, "umrahGoal"),
-      snapshot => {
-        const data = snapshot.val();
-
-        if (data) {
-          render(data.amount, data.goal);
-          console.log("Umrah Goal updated:", data);
-        }
-      },
-      error => {
-        console.error("Firebase error:", error);
+    onValue(ref(db, "umrahGoal"), snapshot => {
+      const data = snapshot.val();
+      if (data) {
+        render(data.amount, data.goal);
+        console.log("Umrah Goal updated:", data);
       }
-    );
+    }, error => {
+      console.error("Firebase error:", error);
+    });
 
   } catch (error) {
     console.error("Umrah Goal Firebase:", error);
